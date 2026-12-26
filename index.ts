@@ -2,6 +2,9 @@ const unitToMm: { [key: string]: number } = {
   in: 25.4,
   inch: 25.4,
   mil: 0.0254,
+  um: 0.001,
+  µm: 0.001,
+  μm: 0.001,
   mm: 1,
   m: 1000,
   cm: 10,
@@ -16,8 +19,9 @@ const mmNumberFormatter = new Intl.NumberFormat("en-US", {
 })
 
 export const mm = (n: number | string): number => {
+  // Keep both micro prefixes: stripping either one turns micrometers into meters.
   let unit =
-    typeof n === "number" ? "mm" : n.replace(/^[^a-zA-Z]+/g, "").toLowerCase()
+    typeof n === "number" ? "mm" : n.replace(/^[^a-zA-Zµμ]+/g, "").toLowerCase()
   if (!unit) unit = "mm"
   const val = typeof n === "number" ? n : Number.parseFloat(n.split(unit)[0])
 
